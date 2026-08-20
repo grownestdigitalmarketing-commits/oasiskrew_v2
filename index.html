@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oasis Krew — Branding, Marketing & Full-Stack Development, One Crew</title>
+<meta name="description" content="Oasis Krew builds brands people remember. Branding, performance marketing, and full-stack development — one team, one strategy. 816+ projects, 4.9/5 across 700+ reviews.">
+<style>
+:root{
+  --ink:#0b0b0f; --ink-soft:#16171d; --paper:#faf9f6; --paper-dim:#f0eee9;
+  --line:#e7e5e0; --muted:#6b6f76; --muted-2:#9a9da3;
+  --accent:#ff5a36; --accent-dark:#e2431f; --white:#fff;
+  --teal:#0ea5a0; --indigo:#5b6cff; --amber:#f5a524; --pink:#ff4d8d; --violet:#8b5cf6;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius-s:10px; --radius-m:16px; --radius-l:28px; --container:1180px;
+  --shadow-s:0 2px 10px rgba(11,11,15,.06); --shadow-m:0 12px 32px rgba(11,11,15,.10); --shadow-l:0 30px 80px rgba(11,11,15,.22);
+  --ease:cubic-bezier(.22,.68,0,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit;cursor:pointer}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 28px}
+.section{padding:110px 0;position:relative}
+.section--tight{padding:70px 0}
+.section--dark{background:var(--ink);color:var(--paper)}
+.section--dim{background:var(--paper-dim)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);display:inline-block}
+h1,h2,h3,h4{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 18px}
+h1{font-size:clamp(40px,6vw,74px)}
+h2{font-size:clamp(30px,4vw,48px)}
+h3{font-size:clamp(20px,2.4vw,26px)}
+p{line-height:1.7;color:var(--muted);margin:0 0 16px;font-size:17px}
+.section--dark p{color:#c7c8cc}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:620px;color:var(--muted)}
+.section--dark .lede{color:#c7c8cc}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:700;font-size:15px;border:2px solid transparent;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s,color .3s,border-color .3s;white-space:nowrap}
+.btn--primary{background:var(--accent);color:var(--white);box-shadow:0 10px 24px rgba(255,90,54,.35)}
+.btn--primary:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(255,90,54,.45);background:var(--accent-dark)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--ink);transform:translateY(-3px)}
+.section--dark .btn--ghost{color:var(--paper);border-color:#33343c}
+.section--dark .btn--ghost:hover{border-color:var(--paper)}
+.btn--sm{padding:12px 22px;font-size:14px}
+.btn--block{width:100%;justify-content:center}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translate(3px,-3px)}
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:background .4s var(--ease),padding .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease);border-bottom:1px solid transparent}
+.nav.is-scrolled{background:rgba(250,249,246,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:14px 0;border-color:var(--line);box-shadow:var(--shadow-s)}
+.nav__inner{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;cursor:pointer}
+.brand__mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800}
+.nav__links{display:flex;align-items:center;gap:38px}
+.nav__links a{font-size:15px;font-weight:600;color:var(--ink);position:relative;padding:4px 0;cursor:pointer}
+.nav__links a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--accent);transition:right .35s var(--ease)}
+.nav__links a:hover::after,.nav__links a.is-active::after{right:0}
+.nav__links a.is-active{color:var(--accent)}
+.nav__cta{display:flex;align-items:center;gap:18px}
+.nav__toggle{display:none}
+@media(max-width:900px){
+  .nav__links{position:fixed;top:0;right:-100%;width:min(80vw,340px);height:100vh;background:var(--ink);flex-direction:column;justify-content:center;gap:28px;transition:right .5s var(--ease);padding:40px}
+  .nav__links.is-open{right:0}
+  .nav__links a{color:var(--paper);font-size:20px}
+  .nav__cta .btn--ghost{display:none}
+  .nav__toggle{display:flex;flex-direction:column;gap:5px;width:26px;z-index:1100;background:none;border:none;padding:8px}
+  .nav__toggle span{height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
+  .nav.is-menu-open .nav__toggle span{background:var(--paper)}
+  .nav__toggle.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav__toggle.is-open span:nth-child(2){opacity:0}
+  .nav__toggle.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+/* ===== Backdrop art ===== */
+.mesh{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.mesh::before,.mesh::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.mesh::before{width:520px;height:520px;background:radial-gradient(circle,rgba(255,90,54,.5),transparent 70%);top:-160px;right:-120px}
+.mesh::after{width:460px;height:460px;background:radial-gradient(circle,rgba(91,108,255,.35),transparent 70%);bottom:-180px;left:-140px}
+.grid-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.5}
+/* Hero */
+.hero{padding:170px 0 90px;position:relative;overflow:hidden}
+.hero__inner{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;z-index:2}
+@media(max-width:960px){.hero__inner{grid-template-columns:1fr;gap:44px}}
+.hero__badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:13px;font-weight:700;margin-bottom:26px;box-shadow:var(--shadow-s)}
+.hero__badge .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.hero h1{max-width:640px}
+.hero h1 .hl{color:var(--accent)}
+.hero__actions{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.hero__trust{display:flex;align-items:center;gap:14px;margin-top:34px}
+.hero__avatars{display:flex}
+.hero__avatars span{width:38px;height:38px;border-radius:50%;border:2px solid var(--paper);margin-left:-10px;background:linear-gradient(135deg,var(--accent),var(--violet));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.hero__avatars span:first-child{margin-left:0}
+.hero__trust small{font-size:13.5px;color:var(--muted);line-height:1.4}
+.hero__trust b{color:var(--ink)}
+/* Hero collage */
+.collage{position:relative;height:520px}
+@media(max-width:960px){.collage{height:440px;max-width:520px;margin:0 auto}}
+.collage__card{position:absolute;border-radius:20px;box-shadow:var(--shadow-l);overflow:hidden;background:var(--white);border:1px solid rgba(255,255,255,.6)}
+.float{animation:floaty 6s ease-in-out infinite}
+.float--2{animation-duration:7.5s;animation-delay:-2s}
+.float--3{animation-duration:8.5s;animation-delay:-1s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.c-main{top:20px;left:6%;width:60%;height:74%}
+.c-brand{bottom:6%;right:2%;width:52%;height:40%;background:linear-gradient(135deg,#fff,#fbf4f0)}
+.c-stat{top:2%;right:6%;width:170px;padding:16px 18px;height:auto;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border:none}
+.c-stat .n{font-size:24px;font-weight:800}
+.c-stat small{color:#b7b8bd;font-size:12px}
+.c-stat .star{color:var(--amber)}
+/* photo wrapper w/ fallback */
+.photo{position:relative;width:100%;height:100%;background:linear-gradient(135deg,var(--ink),#2b2c33);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.photo::after{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;z-index:-1}
+.photo--tall{background:linear-gradient(135deg,#20222a,#3a3d47)}
+/* mock brand board */
+.mk-brand{padding:20px;display:flex;flex-direction:column;gap:12px;height:100%}
+.mk-brand__logo{display:flex;align-items:center;gap:10px}
+.mk-brand__dot{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-dark))}
+.mk-brand__logo b{font-size:15px}
+.mk-brand__sw{display:flex;gap:7px;margin-top:2px}
+.mk-brand__sw i{width:100%;height:26px;border-radius:6px;display:block}
+.mk-brand__bars{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.mk-brand__bars i{height:7px;border-radius:4px;background:var(--paper-dim);display:block}
+.mk-brand__bars i:nth-child(1){width:80%}.mk-brand__bars i:nth-child(2){width:55%}
+/* Stat strip */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:80px;padding-top:46px;border-top:1px solid var(--line);position:relative;z-index:2}
+.stat__num{font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-.02em}
+.stat__num .accent{color:var(--accent)}
+.stat__label{font-size:14px;color:var(--muted);margin-top:6px}
+@media(max-width:900px){.stat-strip{grid-template-columns:repeat(2,1fr)}}
+/* Grid + cards */
+.grid{display:grid;gap:28px}
+.grid--2{grid-template-columns:repeat(2,1fr)}
+.grid--3{grid-template-columns:repeat(3,1fr)}
+.grid--4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.grid--3,.grid--4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid--2,.grid--3,.grid--4{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-m);padding:34px;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-m);border-color:transparent}
+.card__num{font-size:14px;font-weight:800;color:var(--accent);margin-bottom:16px}
+.card__icon{width:52px;height:52px;border-radius:14px;background:var(--paper-dim);display:flex;align-items:center;justify-content:center;margin-bottom:22px;font-size:22px}
+.section--dark .card{background:var(--ink-soft);border-color:#26272e}
+.section--dark .card__icon{background:#22232a}
+.head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.head-row .lede{margin-bottom:0}
+.head-row>div:first-child{max-width:640px}
+/* Bento showcase */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:20px}
+.bento__tile{border-radius:var(--radius-m);overflow:hidden;position:relative;background:var(--paper-dim);border:1px solid var(--line)}
+.bento__tile .photo{border-radius:0}
+.bento__tile:hover .photo img{transform:scale(1.06)}
+.bento__cap{position:absolute;left:16px;bottom:14px;z-index:3;color:#fff;font-weight:700;font-size:14px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.bento__cap small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.bento__tile::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%)}
+.t-a{grid-column:span 2;grid-row:span 2}
+.t-b{grid-column:span 2}
+.t-c{grid-column:span 1;grid-row:span 1}
+.t-d{grid-column:span 1}
+.t-e{grid-column:span 2}
+@media(max-width:820px){.bento{grid-template-columns:repeat(2,1fr)}.t-a{grid-column:span 2}.t-b,.t-e{grid-column:span 2}.t-c,.t-d{grid-column:span 1}}
+/* Mockups (reusable colorful graphics) */
+.mock{width:100%;height:100%;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mk-window{width:82%;height:74%;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.18);overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+.mk-window__bar{height:30px;background:#f2f1ee;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #ececec}
+.mk-window__bar i{width:9px;height:9px;border-radius:50%;background:#d9d7d2}
+.mk-window__bar i:nth-child(1){background:#ff5f57}.mk-window__bar i:nth-child(2){background:#febc2e}.mk-window__bar i:nth-child(3){background:#28c840}
+.mk-window__body{padding:16px;display:flex;flex-direction:column;gap:10px;height:calc(100% - 30px)}
+.mk-hero-block{height:44%;border-radius:10px}
+.mk-row{display:flex;gap:8px}
+.mk-row i{height:10px;border-radius:5px;background:#e9e7e2;flex:1}
+.mk-row i.sm{flex:.4}
+.mk-cards{display:flex;gap:8px;margin-top:auto}
+.mk-cards i{flex:1;height:34px;border-radius:8px;background:#f0eee9}
+.mk-phone{width:132px;height:80%;background:var(--ink);border-radius:22px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+.mk-phone__scr{width:100%;height:100%;border-radius:15px;overflow:hidden;display:flex;flex-direction:column}
+.mk-phone__top{height:36%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px}
+.mk-phone__bd{flex:1;background:#fff;padding:10px;display:flex;flex-direction:column;gap:7px}
+.mk-phone__bd i{height:9px;border-radius:5px;background:#eceae5;display:block}
+.mk-phone__bd i:nth-child(2){width:70%}.mk-phone__bd i:nth-child(3){width:85%}
+.mk-dash{width:82%;height:74%;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.16);padding:18px;display:flex;flex-direction:column;gap:12px}
+.mk-dash__kpis{display:flex;gap:10px}
+.mk-dash__kpis i{flex:1;height:44px;border-radius:9px;background:linear-gradient(135deg,var(--paper-dim),#fff);border:1px solid #eee}
+.mk-bars{display:flex;align-items:flex-end;gap:8px;flex:1;padding-top:6px}
+.mk-bars i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(var(--accent),#ffb59f)}
+.mk-poster{width:74%;height:80%;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.2);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff}
+.mk-poster b{font-size:26px;font-weight:800;line-height:1.05}
+.mk-poster small{opacity:.85;font-size:12px;margin-top:6px}
+.mk-brandboard{width:82%;height:74%;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.16);padding:18px;display:flex;flex-direction:column;gap:12px}
+.mk-brandboard__logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.mk-brandboard__logo i{width:34px;height:34px;border-radius:9px}
+.mk-brandboard__sw{display:flex;gap:8px}
+.mk-brandboard__sw i{flex:1;height:40px;border-radius:8px}
+.mk-brandboard__type{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.mk-brandboard__type i{height:8px;border-radius:4px;background:#ece9e4}
+.mk-brandboard__type i:nth-child(1){width:60%;height:14px;background:#d9d6d0}
+/* Process */
+.process__item{display:grid;grid-template-columns:90px 1fr;gap:28px;padding:36px 0;border-top:1px solid var(--line);align-items:start}
+.process__item:last-child{border-bottom:1px solid var(--line)}
+.process__index{font-size:46px;font-weight:800;color:var(--line);letter-spacing:-.02em}
+.section--dark .process__item{border-color:#26272e}
+.section--dark .process__index{color:#33343c}
+.process__item h3{margin-bottom:10px}
+.process__item p{max-width:640px;margin-bottom:0}
+/* Pricing */
+.pricing-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:50px;flex-wrap:wrap}
+.pricing-tabs button{padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-weight:700;font-size:14px;transition:all .3s var(--ease)}
+.pricing-tabs button.is-active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pricing-panel{display:none;gap:28px;grid-template-columns:repeat(3,1fr)}
+.pricing-panel.is-active{display:grid}
+@media(max-width:980px){.pricing-panel.is-active{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.pricing-panel.is-active{grid-template-columns:1fr}}
+.price-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-m);padding:36px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-m)}
+.price-card--pop{border-color:var(--accent);box-shadow:var(--shadow-m)}
+.price-card__badge{position:absolute;top:18px;right:-38px;transform:rotate(40deg);background:var(--accent);color:#fff;font-size:11px;font-weight:800;padding:5px 44px;letter-spacing:.04em}
+.price-card__name{font-weight:700;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.price-card__amount{font-size:42px;font-weight:800;margin:14px 0 4px;letter-spacing:-.02em}
+.price-card__period{font-size:14px;color:var(--muted);margin-bottom:26px}
+.price-card__feat{display:flex;flex-direction:column;gap:12px;margin:10px 0 30px;flex:1}
+.price-card__feat li{display:flex;gap:10px;font-size:14.5px;color:var(--ink);align-items:flex-start}
+.price-card__feat svg{flex:none;width:16px;height:16px;margin-top:3px;color:var(--accent)}
+/* Testimonials */
+.quote-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-m);padding:32px}
+.quote-card__stars{color:var(--accent);font-size:15px;letter-spacing:2px;margin-bottom:16px}
+.quote-card p{color:var(--ink);font-size:16px}
+.quote-card__who{display:flex;align-items:center;gap:12px;margin-top:20px}
+.avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--violet));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.quote-card__who strong{display:block;font-size:14px}
+.quote-card__who span{font-size:13px;color:var(--muted)}
+/* FAQ */
+.faq{max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item__q{width:100%;text-align:left;background:none;border:none;padding:26px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:17px;font-weight:700;color:var(--ink)}
+.faq-item__q .plus{flex:none;width:22px;height:22px;position:relative}
+.faq-item__q .plus::before,.faq-item__q .plus::after{content:"";position:absolute;background:var(--ink);transition:transform .35s var(--ease)}
+.faq-item__q .plus::before{width:100%;height:2px;top:50%;left:0;margin-top:-1px}
+.faq-item__q .plus::after{height:100%;width:2px;left:50%;top:0;margin-left:-1px}
+.faq-item.is-open .plus::after{transform:rotate(90deg) scaleX(0)}
+.faq-item__a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+.faq-item__a p{padding-bottom:24px;margin:0}
+/* Footer */
+.footer{background:var(--ink);color:var(--paper);padding:90px 0 30px}
+.footer__top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:60px}
+.footer__brand p{max-width:320px;color:#b7b8bd}
+.footer h4{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#b7b8bd;margin-bottom:20px;font-weight:700}
+.footer ul li{margin-bottom:12px}
+.footer ul a{color:#dcdde0;font-size:15px;transition:color .3s;cursor:pointer}
+.footer ul a:hover{color:var(--accent)}
+.footer__bottom{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid #24252b;color:#82838a;font-size:13px;flex-wrap:wrap;gap:14px}
+.footer__social{display:flex;gap:12px}
+.footer__social a{width:38px;height:38px;border-radius:50%;border:1px solid #2b2c33;display:flex;align-items:center;justify-content:center;transition:all .3s;cursor:pointer}
+.footer__social a:hover{background:var(--accent);border-color:var(--accent)}
+@media(max-width:900px){.footer__top{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.footer__top{grid-template-columns:1fr}}
+/* Page hero */
+.page-hero{padding:170px 0 60px;position:relative;overflow:hidden}
+.breadcrumb{font-size:14px;color:var(--muted);margin-bottom:18px;position:relative;z-index:2}
+.breadcrumb a{color:var(--muted);cursor:pointer}
+.breadcrumb a:hover{color:var(--accent)}
+.page-hero .container{position:relative;z-index:2}
+/* Utility */
+.tag{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--paper-dim);font-size:12.5px;font-weight:700;color:var(--muted)}
+.divider{height:1px;background:var(--line);border:none;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:36px}}
+.visual{border-radius:var(--radius-l);overflow:hidden;min-height:440px;position:relative;box-shadow:var(--shadow-m)}
+.visual .photo{position:absolute;inset:0}
+.visual .mock{position:absolute;inset:0}
+.visual:hover .photo img{transform:scale(1.05)}
+.mb-0{margin-bottom:0!important}.mt-0{margin-top:0!important}
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.reveal--scale{transform:translateY(0) scale(.94)}
+.reveal--scale.is-visible{transform:scale(1)}
+.reveal--left{transform:translateX(-36px)}
+.reveal--left.is-visible{transform:translateX(0)}
+.reveal--right{transform:translateX(36px)}
+.reveal--right.is-visible{transform:translateX(0)}
+.reveal--clip{clip-path:inset(0 0 100% 0);opacity:1;transform:none;transition:clip-path 1s var(--ease)}
+.reveal--clip.is-visible{clip-path:inset(0 0 0 0)}
+.stagger>*{transition-delay:calc(var(--i,0) * 80ms)}
+/* Scroll progress */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:1200;width:0;transition:width .1s linear}
+/* Back to top */
+.to-top{position:fixed;right:26px;bottom:26px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);border:none;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .35s var(--ease);z-index:900;box-shadow:var(--shadow-m)}
+.to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--accent)}
+/* Preloader */
+.preloader{position:fixed;inset:0;background:var(--paper);z-index:3000;display:flex;align-items:center;justify-content:center;transition:opacity .6s var(--ease),visibility .6s var(--ease)}
+.preloader.is-hidden{opacity:0;visibility:hidden}
+.preloader__mark{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.6}}
+/* Marquee */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;background:var(--white)}
+.marquee__track{display:flex;gap:60px;width:max-content;animation:scroll-left 26s linear infinite}
+.marquee__track span{font-size:15px;font-weight:700;color:var(--muted-2);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Form */
+.form-field{margin-bottom:20px}
+.form-field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.form-field input,.form-field textarea,.form-field select{width:100%;padding:15px 18px;border-radius:var(--radius-s);border:1px solid var(--line);font-family:inherit;font-size:15px;background:var(--white);transition:border-color .3s,box-shadow .3s}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,90,54,.12)}
+.form-field textarea{resize:vertical;min-height:140px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+/* Blog */
+.post-card{cursor:pointer;overflow:hidden}
+.post-card__img{height:200px;border-radius:var(--radius-m);margin-bottom:22px;overflow:hidden;position:relative}
+.post-card:hover .post-card__img .photo img{transform:scale(1.06)}
+.post-card:hover .post-card__img .mock{transform:scale(1.04)}
+.post-card__img .mock{transition:transform .6s var(--ease)}
+.post-card__meta{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-bottom:12px}
+/* Portfolio */
+.pf-card{border-radius:var(--radius-m);overflow:hidden;background:var(--white);border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.pf-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-m)}
+.pf-card__img{height:230px;position:relative;overflow:hidden}
+.pf-card:hover .pf-card__img .photo img{transform:scale(1.07)}
+.pf-card__img .cat{position:absolute;top:16px;left:16px;z-index:4;background:rgba(11,11,15,.82);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
+.pf-card__body{padding:26px}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:46px}
+.filter-row button{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-weight:700;font-size:14px;transition:all .3s}
+.filter-row button.is-active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* Note banner */
+.note-banner{background:#FFF4EE;border:1px dashed var(--accent);border-radius:var(--radius-s);padding:16px 20px;font-size:14px;color:var(--accent-dark);margin-bottom:40px;display:flex;gap:10px;align-items:flex-start}
+/* Pages */
+.page{display:none}
+.page.is-active{display:block;animation:fadePage .6s var(--ease)}
+@keyframes fadePage{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.cta-band{background:linear-gradient(135deg,var(--accent),var(--accent-dark));border-radius:var(--radius-l);padding:64px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.12);top:-120px;left:-80px}
+.cta-band>*{position:relative;z-index:2}
+.cta-band h2{color:#fff}
+.cta-band p{color:rgba(255,255,255,.9);max-width:520px;margin-left:auto;margin-right:auto}
+.cta-band .btn--primary{background:#fff;color:var(--accent-dark);box-shadow:none}
+.cta-band .btn--primary:hover{background:var(--ink);color:#fff}
+@media(max-width:600px){.cta-band{padding:44px 28px}}
+.guarantee{display:flex;align-items:center;gap:20px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-m);padding:28px 32px;max-width:760px;margin:50px auto 0}
+.guarantee__badge{flex:none;width:64px;height:64px;border-radius:50%;background:var(--paper-dim);display:flex;align-items:center;justify-content:center;font-size:26px}
+@media(max-width:900px){.section{padding:80px 0}.hero{padding:140px 0 60px}}
+.value-list{display:flex;flex-direction:column;gap:18px;margin-top:10px}
+.value-list li{display:flex;gap:14px;align-items:flex-start}
+.value-list .vi{flex:none;width:28px;height:28px;border-radius:8px;background:rgba(255,90,54,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.value-list strong{display:block;margin-bottom:2px;font-size:16px}
+.value-list span{font-size:15px;color:var(--muted);line-height:1.6}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr;gap:40px}}
+.contact-info li{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.contact-info .ci-ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--paper-dim);display:flex;align-items:center;justify-content:center;font-size:20px}
+.contact-info strong{display:block;font-size:15px;margin-bottom:3px}
+.contact-info span{font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="preloader"><div class="preloader__mark"></div></div>
+<div class="scroll-progress"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="container nav__inner">
+    <div class="brand" data-nav="home"><span class="brand__mark">O</span>Oasis Krew</div>
+    <nav class="nav__links">
+      <a data-nav="home">Home</a><a data-nav="about">About</a><a data-nav="services">Services</a>
+      <a data-nav="portfolio">Portfolio</a><a data-nav="blog">Blog</a><a data-nav="contact">Contact</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--primary btn--sm" data-nav="contact">Book a call</a>
+      <button class="nav__toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="page is-active" id="page-home">
+
+  <div class="hero">
+    <div class="mesh"></div>
+    <div class="grid-bg"></div>
+    <div class="container">
+      <div class="hero__inner">
+        <div>
+          <div class="hero__badge reveal"><span class="dot"></span> Trusted by 816+ founders worldwide</div>
+          <h1 class="reveal">Stop paying three agencies for <span class="hl">three different answers.</span></h1>
+          <p class="lede reveal">Branding, performance marketing, and full-stack development — one team, one clear strategy. Be the brand people trust, instantly.</p>
+          <div class="hero__actions reveal">
+            <a class="btn btn--primary" data-nav="contact">Book a free strategy call
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+            <a class="btn btn--ghost" data-nav="services">View our packages</a>
+          </div>
+          <div class="hero__trust reveal">
+            <div class="hero__avatars"><span>A</span><span>M</span><span>J</span><span>+</span></div>
+            <small><b>4.9/5</b> across 700+ reviews<br>50+ countries · 100% human-made design</small>
+          </div>
+        </div>
+
+        <div class="collage reveal reveal--right">
+          <!-- Main: browser mockup w/ optional real photo -->
+          <div class="collage__card c-main float">
+            <div class="photo" data-label="Featured work">
+              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80" alt="Creative team collaborating" loading="lazy" onerror="this.style.display='none'">
+            </div>
+          </div>
+          <!-- Brand board card -->
+          <div class="collage__card c-brand float float--2">
+            <div class="mk-brand">
+              <div class="mk-brand__logo"><span class="mk-brand__dot"></span><b>Brand System</b></div>
+              <div class="mk-brand__sw"><i style="background:var(--accent)"></i><i style="background:var(--ink)"></i><i style="background:var(--amber)"></i><i style="background:var(--teal)"></i></div>
+              <div class="mk-brand__bars"><i></i><i></i></div>
+            </div>
+          </div>
+          <!-- Stat pill -->
+          <div class="collage__card c-stat float float--3">
+            <div class="n">4.9<span class="star">★</span></div>
+            <small>700+ reviews<br>50+ countries</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-strip stagger">
+        <div class="stat reveal"><div class="stat__num"><span data-count="816" data-suffix="+" class="accent">816+</span></div><div class="stat__label">Projects delivered</div></div>
+        <div class="stat reveal"><div class="stat__num"><span data-count="4.9" data-decimals="1">4.9</span>/5</div><div class="stat__label">Across 700+ reviews</div></div>
+        <div class="stat reveal"><div class="stat__num"><span data-count="50" data-suffix="+">50+</span></div><div class="stat__label">Countries served</div></div>
+        <div class="stat reveal"><div class="stat__num">100<span class="accent">%</span></div><div class="stat__label">Human-made design</div></div>
+        <div class="stat reveal"><div class="stat__num">100<span class="accent">%</span></div><div class="stat__label">Money back on branding</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee__track">
+      <span>Brand Identity</span><span>•</span><span>Performance Marketing</span><span>•</span><span>Full-Stack Development</span><span>•</span><span>Creative Direction</span><span>•</span><span>Web & App Design</span><span>•</span>
+      <span>Brand Identity</span><span>•</span><span>Performance Marketing</span><span>•</span><span>Full-Stack Development</span><span>•</span><span>Creative Direction</span><span>•</span><span>Web & App Design</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- Value props -->
+  <div class="section">
+    <div class="container">
+      <div class="head-row">
+        <div><div class="eyebrow reveal">Why Oasis Krew</div><h2 class="reveal">Attract clients and build instant trust in your industry.</h2></div>
+        <p class="lede reveal">Be remembered, look premium everywhere, and build something made to last — and made for your market.</p>
+      </div>
+      <div class="grid grid--4 stagger">
+        <div class="card reveal"><div class="card__num">01</div><div class="card__icon">◆</div><h3>Be Remembered</h3><p class="mb-0">A brand people recognise at first glance — and remember long after.</p></div>
+        <div class="card reveal"><div class="card__num">02</div><div class="card__icon">✦</div><h3>Look Premium Everywhere</h3><p class="mb-0">Logo, ads, product and pitch deck — consistent and premium across every touchpoint.</p></div>
+        <div class="card reveal"><div class="card__num">03</div><div class="card__icon">◈</div><h3>Built to Last</h3><p class="mb-0">Timeless, yes — but built to convert. Everything engineered for results.</p></div>
+        <div class="card reveal"><div class="card__num">04</div><div class="card__icon">❋</div><h3>Made for Your Market</h3><p class="mb-0">We build to speak to the exact people you want to reach.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bento showcase -->
+  <div class="section section--dim">
+    <div class="container">
+      <div class="head-row">
+        <div><div class="eyebrow reveal">Selected work</div><h2 class="reveal">Brands, campaigns & products we've shipped.</h2></div>
+        <a class="btn btn--ghost reveal" data-nav="portfolio">View full portfolio</a>
+      </div>
+      <div class="bento">
+        <div class="bento__tile t-a reveal reveal--scale"><div class="photo" data-label="Brand shoot"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1000&q=80" alt="Brand design" loading="lazy" onerror="this.style.display='none'"></div><div class="bento__cap">Brand identity system<small>Branding · Creative direction</small></div></div>
+        <div class="bento__tile t-b reveal reveal--scale"><div class="mock" style="background:linear-gradient(135deg,#1f2430,#3a3050)"><div class="mk-dash"><div class="mk-dash__kpis"><i></i><i></i><i></i></div><div class="mk-bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:82%"></i><i style="height:60%"></i><i style="height:95%"></i></div></div></div><div class="bento__cap">Growth campaign<small>Performance marketing</small></div></div>
+        <div class="bento__tile t-c reveal reveal--scale"><div class="mock" style="background:linear-gradient(135deg,var(--accent),var(--pink))"><div class="mk-phone"><div class="mk-phone__scr"><div class="mk-phone__top" style="background:linear-gradient(135deg,var(--ink),#333)">Aa</div><div class="mk-phone__bd"><i></i><i></i><i></i></div></div></div></div><div class="bento__cap">App UI<small>Product design</small></div></div>
+        <div class="bento__tile t-d reveal reveal--scale"><div class="mock" style="background:linear-gradient(135deg,var(--teal),var(--indigo))"><div class="mk-poster" style="background:linear-gradient(135deg,#0f766e,#0b3b57)"><b>Bold.</b><small>Campaign key visual</small></div></div><div class="bento__cap">Ad creative<small>Marketing</small></div></div>
+        <div class="bento__tile t-e reveal reveal--scale"><div class="mock" style="background:linear-gradient(135deg,#e9e6df,#d7d3ca)"><div class="mk-window"><div class="mk-window__bar"><i></i><i></i><i></i></div><div class="mk-window__body"><div class="mk-hero-block" style="background:linear-gradient(135deg,var(--accent),var(--amber))"></div><div class="mk-row"><i></i><i class="sm"></i></div><div class="mk-cards"><i></i><i></i><i></i></div></div></div></div><div class="bento__cap">Business website<small>Full-stack development</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Difference -->
+  <div class="section section--dark">
+    <div class="container">
+      <div class="head-row"><div><div class="eyebrow reveal">The difference</div><h2 class="reveal">Not another agency. The crew that builds brands people remember.</h2></div></div>
+      <div class="grid grid--3 stagger">
+        <div class="card reveal"><div class="card__icon">👤</div><h3>One Creative Director</h3><p class="mb-0">Every deliverable runs through one creative director — nothing lost between five freelancers.</p></div>
+        <div class="card reveal"><div class="card__icon">⚡</div><h3>Brand in 78 Hours</h3><p class="mb-0">A full brand identity in 78 hours — not six weeks. Momentum from day one.</p></div>
+        <div class="card reveal"><div class="card__icon">🛡️</div><h3>No Ad-Spend Commission</h3><p class="mb-0">Ever. We're paid to grow your business, not to inflate your media budget.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Process -->
+  <div class="section" id="process">
+    <div class="container">
+      <div class="head-row"><div><div class="eyebrow reveal">How we work</div><h2 class="reveal">Four steps. None of them are a surprise.</h2></div><p class="lede reveal">Step by step. No surprises, no post-project excuses — just outcomes.</p></div>
+      <div class="process">
+        <div class="process__item reveal"><div class="process__index">01</div><div><h3>Discovery Call</h3><p>We ask what's been tried, what failed, and what success actually looks like — before a single pixel is drawn.</p></div></div>
+        <div class="process__item reveal"><div class="process__index">02</div><div><h3>Strategy First</h3><p>A written document before anything is built. Position, audience, channels — agreed up front.</p></div></div>
+        <div class="process__item reveal"><div class="process__index">03</div><div><h3>Build & Execute</h3><p>Brand in 48 hours. Ads live in two weeks. Development in bi-weekly sprints — you always see progress.</p></div></div>
+        <div class="process__item reveal"><div class="process__index">04</div><div><h3>Optimise & Grow</h3><p>Marketing improved every week. Products iterated on real user data. We don't stop at launch.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing -->
+  <div class="section section--dim" id="pricing">
+    <div class="container">
+      <div class="center" style="margin-bottom:16px"><div class="eyebrow reveal" style="justify-content:center">Clear pricing</div><h2 class="reveal">No hidden fees. No mystery quotes.</h2><p class="lede center reveal">Pick a lane. Every price on this page is the price you pay.</p></div>
+      <div class="pricing-tabs reveal"><button class="is-active" data-target="pp-brand">Branding</button><button data-target="pp-marketing">Marketing</button><button data-target="pp-dev">Development</button></div>
+
+      <div class="pricing-panel is-active" id="pp-brand">
+        <div class="price-card reveal"><div class="price-card__name">Logo Only</div><div class="price-card__amount">$499</div><div class="price-card__period">one-time</div><ul class="price-card__feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Primary logo suite</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Colour & type basics</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Delivered in 78 hours</li></ul><a class="btn btn--ghost btn--block" data-nav="contact">Start brand project</a></div>
+        <div class="price-card price-card--pop reveal"><div class="price-card__badge">Popular</div><div class="price-card__name">Full Brand System</div><div class="price-card__amount">$1,400</div><div class="price-card__period">one-time</div><ul class="price-card__feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Everything in Logo Only</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Full visual identity system</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Brand guidelines document</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Social & marketing templates</li></ul><a class="btn btn--primary btn--block" data-nav="contact">Start brand project</a></div>
+        <div class="price-card reveal"><div class="price-card__name">Brand Premium</div><div class="price-card__amount">$2,800</div><div class="price-card__period">one-time</div><ul class="price-card__feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Everything in Full Brand System</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Full strategy & positioning</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Messaging & voice framework</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Social Media Starter Kit bonus</li></ul><a class="btn btn--ghost btn--block" data-nav="contact">Start brand project</a></div>
+      </div>
+
+      <div class="pricing-panel" id="pp-marketing">
+        <div class="price-card reveal"><div class="price-card__name">Essentials</div><div class="price-card__amount">$2,499</div><div class="price-card__period">per month</div><ul class="price-card__feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Paid ads on one channel</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Weekly optimisation</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Monthly reporting</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>No commission on ad spend</li></ul><a class="btn btn--ghost btn--block" data-nav="contact">Book a marketing call</a></div>
+        <div class="price-card price-card--pop reveal"><div class="price-card__badge">Popular</div><div class="price-card__name">Growth</div><div class="price-card__amount">$4,599</div><div class="price-card__period">per month</div><ul class="price-card__feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Multi-channel paid ads</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Creative production included</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Landing pages & funnels</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Bi-weekly strategy calls</li></ul><a class="btn btn--primary btn--block" data-nav="contact">Book a marketing call</a></div>
+        <div class="price-card reveal"><div class="price-card__name">Full Scale</div><div class="price-card__amount">$8,899</div><div class="price-card__period">per month</div><ul class="price-card__feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Everything in Growth</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Dedicated creative director</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Full-funnel management</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Priority turnaround</li></ul><a class="btn btn--ghost btn--block" data-nav="contact">Book a marketing call</a></div>
+      </div>
+
+      <div class="pricing-panel" id="pp-dev">
+        <div class="price-card reveal"><div class="price-card__name">Starter Website</div><div class="price-card__amount">$3,500</div><div class="price-card__period">one-time</div><ul class="price-card__feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Up to 5 pages</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Responsive & fast</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Basic SEO setup</li></ul><a class="btn btn--ghost btn--block" data-nav="contact">Book a scoping call</a></div>
+        <div class="price-card price-card--pop reveal"><div class="price-card__badge">Popular</div><div class="price-card__name">Business Website</div><div class="price-card__amount">$7,500</div><div class="price-card__period">one-time</div><ul class="price-card__feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Custom multi-page build</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>CMS & content tools</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Advanced SEO & analytics</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Integrations & automations</li></ul><a class="btn btn--primary btn--block" data-nav="contact">Book a scoping call</a></div>
+        <div class="price-card reveal"><div class="price-card__name">Custom Application</div><div class="price-card__amount">$15,000</div><div class="price-card__period">from</div><ul class="price-card__feat"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Full-stack web app</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Custom architecture</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Bi-weekly sprint delivery</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Partnership from $6,599/mo</li></ul><a class="btn btn--ghost btn--block" data-nav="contact">Book a scoping call</a></div>
+      </div>
+
+      <div class="guarantee reveal"><div class="guarantee__badge">🛡️</div><div><h3 class="mb-0">100% risk-free satisfaction guarantee</h3><p class="mb-0">Not happy with your branding? 100% money back. Outcomes, not deliverables.</p></div></div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="section">
+    <div class="container">
+      <div class="center" style="margin-bottom:16px"><div class="eyebrow reveal" style="justify-content:center">Reviews</div><h2 class="reveal">4.9/5 across 700+ reviews.</h2></div>
+      <div class="grid grid--3 stagger">
+        <div class="quote-card reveal"><div class="quote-card__stars">★★★★★</div><p>"One team, one strategy — finally. We stopped juggling agencies and our brand actually looks like a brand now."</p><div class="quote-card__who"><div class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="" loading="lazy" onerror="this.parentNode.textContent='A'"></div><div><strong>Ayaan R.</strong><span>Founder, SaaS startup</span></div></div></div>
+        <div class="quote-card reveal"><div class="quote-card__stars">★★★★★</div><p>"Full brand identity in under four days and it was genuinely premium. The creative direction made all the difference."</p><div class="quote-card__who"><div class="avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="" loading="lazy" onerror="this.parentNode.textContent='M'"></div><div><strong>Maria L.</strong><span>DTC e-commerce</span></div></div></div>
+        <div class="quote-card reveal"><div class="quote-card__stars">★★★★★</div><p>"They don't take a cut of ad spend, so incentives are aligned. Our cost per lead dropped in the first month."</p><div class="quote-card__who"><div class="avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="" loading="lazy" onerror="this.parentNode.textContent='J'"></div><div><strong>James O.</strong><span>Services business</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section section--dim">
+    <div class="container">
+      <div class="center" style="margin-bottom:44px"><div class="eyebrow reveal" style="justify-content:center">FAQ</div><h2 class="reveal">Frequently asked questions</h2></div>
+      <div class="faq reveal">
+        <div class="faq-item"><button class="faq-item__q">Do you really deliver a brand in 78 hours?<span class="plus"></span></button><div class="faq-item__a"><p>Yes. Once discovery and strategy are signed off, brand identity delivery runs on a 48–78 hour turnaround depending on scope — without outsourcing or AI shortcuts.</p></div></div>
+        <div class="faq-item"><button class="faq-item__q">Do you take commission on ad spend?<span class="plus"></span></button><div class="faq-item__a"><p>Never. You pay a flat management fee. Your media budget goes entirely to your media — our incentive is your growth, not your spend.</p></div></div>
+        <div class="faq-item"><button class="faq-item__q">What's your money-back guarantee?<span class="plus"></span></button><div class="faq-item__a"><p>If you're not happy with your branding deliverables, we offer 100% money back on the branding engagement. Outcomes, not just files.</p></div></div>
+        <div class="faq-item"><button class="faq-item__q">Can you handle branding, marketing and development together?<span class="plus"></span></button><div class="faq-item__a"><p>That's the whole point of Oasis Krew. One crew runs all three under a single strategy, so nothing gets lost between vendors.</p></div></div>
+        <div class="faq-item"><button class="faq-item__q">Is any of the design AI-generated?<span class="plus"></span></button><div class="faq-item__a"><p>No. Every design is human-made by our creative team. Tools help us move faster; the craft is entirely ours.</p></div></div>
+      </div>
+      <div class="center" style="margin-top:40px"><p class="reveal" style="margin-bottom:16px">Need more help?</p><a class="btn btn--primary reveal" data-nav="contact">Talk to the crew</a></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="section section--tight"><div class="container"><div class="cta-band reveal"><div class="eyebrow" style="color:#fff;justify-content:center">Every month with the wrong agency is a month you don't get back</div><h2>Not deliverables. Outcomes.</h2><p>Start with a free discovery call and see exactly what we'd build for your brand.</p><div style="margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn btn--primary" data-nav="contact">Book a free strategy call</a><a class="btn btn--ghost" data-nav="portfolio">See our work</a></div></div></div></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="page-about">
+  <div class="page-hero"><div class="mesh"></div>
+    <div class="container">
+      <div class="breadcrumb"><a data-nav="home">Home</a> / About</div>
+      <div class="eyebrow reveal">About Oasis Krew</div>
+      <h1 class="reveal" style="max-width:900px">Brand. Market. Build. One creative director — your name on everything.</h1>
+      <p class="lede reveal">A studio of creative and strategic professionals who are genuinely good at brand, marketing, and full-stack development — and stubborn about making all three work as one.</p>
+    </div>
+  </div>
+
+  <div class="section section--tight">
+    <div class="container">
+      <div class="split">
+        <div class="reveal reveal--left"><div class="eyebrow">Who we are</div><h2>We built the crew we wished existed.</h2><p>Most founders end up managing three vendors and spend more time translating between them than growing. The result is a brand that looks different everywhere it shows up.</p><p>Oasis Krew fixes that. One team, one creative director, one strategy running through everything — your identity, your campaigns, and the product people touch. We've worked with brand-new startups to established names across 50+ countries.</p></div>
+        <div class="visual reveal reveal--right"><div class="photo" data-label="Our studio"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="Oasis Krew team at work" loading="lazy" onerror="this.style.display='none'"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section--dark">
+    <div class="container">
+      <div class="head-row"><div><div class="eyebrow reveal">What we believe</div><h2 class="reveal">Principles we don't bend on.</h2></div></div>
+      <div class="grid grid--3 stagger">
+        <div class="card reveal"><div class="card__icon">🎯</div><h3>Strategy before pixels</h3><p class="mb-0">Nothing gets designed until the positioning is written down. Pretty without a plan doesn't convert.</p></div>
+        <div class="card reveal"><div class="card__icon">🤝</div><h3>Aligned incentives</h3><p class="mb-0">No commission on ad spend, ever. We win when your business grows — not when your budget does.</p></div>
+        <div class="card reveal"><div class="card__icon">✋</div><h3>Human-made craft</h3><p class="mb-0">Every design is made by real designers. Tools help us move fast; they don't replace taste.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <div class="split">
+        <div class="visual reveal reveal--left"><div class="photo" data-label="Building together"><img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?auto=format&fit=crop&w=900&q=80" alt="Team collaborating" loading="lazy" onerror="this.style.display='none'"></div></div>
+        <div class="reveal reveal--right"><div class="eyebrow">By the numbers</div><h2>A track record, not a pitch.</h2><ul class="value-list"><li><span class="vi">✓</span><div><strong>816+ projects delivered</strong><span>Brands, campaigns and products shipped worldwide.</span></div></li><li><span class="vi">✓</span><div><strong>4.9/5 across 700+ reviews</strong><span>Consistent quality, not a one-off highlight reel.</span></div></li><li><span class="vi">✓</span><div><strong>50+ countries served</strong><span>Remote-first, across markets and time zones.</span></div></li><li><span class="vi">✓</span><div><strong>100% money back on branding</strong><span>We stand behind the work.</span></div></li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section--tight"><div class="container"><div class="cta-band reveal"><h2>Let's build something people remember.</h2><p>Start with a free discovery call — we'll tell you honestly what we'd do.</p><div style="margin-top:28px"><a class="btn btn--primary" data-nav="contact">Book a free strategy call</a></div></div></div></div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="page" id="page-services">
+  <div class="page-hero"><div class="mesh"></div>
+    <div class="container">
+      <div class="breadcrumb"><a data-nav="home">Home</a> / Services</div>
+      <div class="eyebrow reveal">What we do</div>
+      <h1 class="reveal" style="max-width:900px">Three services. One crew. One strategy.</h1>
+      <p class="lede reveal">Branding, performance marketing, and full-stack development — run together so your brand is consistent everywhere.</p>
+    </div>
+  </div>
+
+  <div class="section section--tight">
+    <div class="container">
+      <div class="split" style="margin-bottom:80px">
+        <div class="reveal reveal--left"><div class="tag">01 — Branding</div><h2 style="margin-top:18px">Brand identity that makes you unforgettable.</h2><p>From a single logo to a complete brand system with strategy, messaging and guidelines. Delivered in as little as 78 hours, made entirely by human designers.</p><ul class="value-list"><li><span class="vi">✓</span><div><strong>Logo & visual identity</strong><span>Logo suites, colour, type and a full identity system.</span></div></li><li><span class="vi">✓</span><div><strong>Brand strategy & messaging</strong><span>Positioning, audience and voice — written before design.</span></div></li><li><span class="vi">✓</span><div><strong>Guidelines & templates</strong><span>Everything your team needs to stay on-brand.</span></div></li></ul><a class="btn btn--primary" data-nav="contact" style="margin-top:20px">Start a brand project</a></div>
+        <div class="visual reveal reveal--right"><div class="mock" style="background:linear-gradient(135deg,#efe7ff,#ffe9df)"><div class="mk-brandboard"><div class="mk-brandboard__logo"><i style="background:linear-gradient(135deg,var(--accent),var(--accent-dark))"></i>Aurora</div><div class="mk-brandboard__sw"><i style="background:var(--accent)"></i><i style="background:var(--ink)"></i><i style="background:var(--amber)"></i><i style="background:var(--teal)"></i></div><div class="mk-brandboard__type"><i></i><i></i><i></i></div></div></div></div>
+      </div>
+
+      <div class="split" style="margin-bottom:80px">
+        <div class="visual reveal reveal--left"><div class="mock" style="background:linear-gradient(135deg,#1f2430,#3a3050)"><div class="mk-dash"><div class="mk-dash__kpis"><i></i><i></i><i></i></div><div class="mk-bars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:88%"></i><i style="height:64%"></i><i style="height:96%"></i></div></div></div></div>
+        <div class="reveal reveal--right"><div class="tag">02 — Performance Marketing</div><h2 style="margin-top:18px">Ads that grow the business, not the budget.</h2><p>Multi-channel paid advertising, creative production, funnels and landing pages — optimised every week. No commission on ad spend, ever.</p><ul class="value-list"><li><span class="vi">✓</span><div><strong>Paid ads across channels</strong><span>Meta, Google and more, managed end to end.</span></div></li><li><span class="vi">✓</span><div><strong>Creative & landing pages</strong><span>Ad creative and funnels built in-house.</span></div></li><li><span class="vi">✓</span><div><strong>Weekly optimisation</strong><span>Improved every week on real performance data.</span></div></li></ul><a class="btn btn--primary" data-nav="contact" style="margin-top:20px">Book a marketing call</a></div>
+      </div>
+
+      <div class="split">
+        <div class="reveal reveal--left"><div class="tag">03 — Full-Stack Development</div><h2 style="margin-top:18px">Websites and apps built to convert and last.</h2><p>From fast marketing sites to custom full-stack applications, delivered in bi-weekly sprints so you always see progress — and iterated on real user data after launch.</p><ul class="value-list"><li><span class="vi">✓</span><div><strong>Websites</strong><span>Starter and business sites, responsive and SEO-ready.</span></div></li><li><span class="vi">✓</span><div><strong>Custom applications</strong><span>Full-stack builds with custom architecture.</span></div></li><li><span class="vi">✓</span><div><strong>Ongoing partnership</strong><span>Bi-weekly sprints and continuous iteration.</span></div></li></ul><a class="btn btn--primary" data-nav="contact" style="margin-top:20px">Book a scoping call</a></div>
+        <div class="visual reveal reveal--right"><div class="mock" style="background:linear-gradient(135deg,#e9e6df,#d7d3ca)"><div class="mk-window"><div class="mk-window__bar"><i></i><i></i><i></i></div><div class="mk-window__body"><div class="mk-hero-block" style="background:linear-gradient(135deg,var(--accent),var(--amber))"></div><div class="mk-row"><i></i><i class="sm"></i></div><div class="mk-cards"><i></i><i></i><i></i></div></div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section--dim">
+    <div class="container">
+      <div class="center" style="margin-bottom:16px"><div class="eyebrow reveal" style="justify-content:center">Pricing</div><h2 class="reveal">Transparent packages for every stage.</h2><p class="lede center reveal">Full pricing lives on the home page — here's the overview.</p></div>
+      <div class="grid grid--3 stagger" style="margin-top:40px">
+        <div class="card reveal"><div class="tag">Branding</div><h3 style="margin-top:14px">$499 – $2,800</h3><p class="mb-0">Logo Only, Full Brand System, or Brand Premium — one-time.</p></div>
+        <div class="card reveal"><div class="tag">Marketing</div><h3 style="margin-top:14px">$2,499 – $8,899<span style="font-size:15px;color:var(--muted)">/mo</span></h3><p class="mb-0">Essentials, Growth, or Full Scale — no ad-spend commission.</p></div>
+        <div class="card reveal"><div class="tag">Development</div><h3 style="margin-top:14px">$3,500 – $15,000+</h3><p class="mb-0">Starter, Business, or Custom App. Partnership from $6,599/mo.</p></div>
+      </div>
+      <div class="center" style="margin-top:44px"><a class="btn btn--primary reveal" data-nav="home">View full pricing</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section class="page" id="page-portfolio">
+  <div class="page-hero"><div class="mesh"></div>
+    <div class="container">
+      <div class="breadcrumb"><a data-nav="home">Home</a> / Portfolio</div>
+      <div class="eyebrow reveal">Our portfolio</div>
+      <h1 class="reveal" style="max-width:900px">See what we've built for other founders.</h1>
+      <p class="lede reveal">A selection of brand, marketing and product work across industries and markets.</p>
+    </div>
+  </div>
+
+  <div class="section section--tight">
+    <div class="container">
+      <div class="note-banner reveal">◆ <span>Placeholder gallery — swap the mockups/photos for real case studies before launch. Layout, filtering and motion are production-ready.</span></div>
+      <div class="filter-row reveal"><button class="is-active" data-filter="all">All work</button><button data-filter="branding">Branding</button><button data-filter="marketing">Marketing</button><button data-filter="development">Development</button></div>
+      <div class="grid grid--3 stagger">
+        <div class="pf-card reveal" data-category="branding"><div class="pf-card__img"><span class="cat">Branding</span><div class="photo" data-label="Brand"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" onerror="this.style.display='none'"></div></div><div class="pf-card__body"><h3 class="mb-0">Brand identity system</h3><p class="mb-0" style="margin-top:8px">Full visual identity for a DTC startup.</p></div></div>
+        <div class="pf-card reveal" data-category="development"><div class="pf-card__img"><span class="cat">Development</span><div class="mock" style="background:linear-gradient(135deg,var(--accent),var(--pink))"><div class="mk-phone"><div class="mk-phone__scr"><div class="mk-phone__top" style="background:linear-gradient(135deg,var(--ink),#333)">Aa</div><div class="mk-phone__bd"><i></i><i></i><i></i></div></div></div></div></div><div class="pf-card__body"><h3 class="mb-0">Food delivery app UI</h3><p class="mb-0" style="margin-top:8px">Product design & front-end build.</p></div></div>
+        <div class="pf-card reveal" data-category="marketing"><div class="pf-card__img"><span class="cat">Marketing</span><div class="mock" style="background:linear-gradient(135deg,var(--teal),var(--indigo))"><div class="mk-poster" style="background:linear-gradient(135deg,#0f766e,#0b3b57)"><b>Go Bold.</b><small>Launch campaign</small></div></div></div><div class="pf-card__body"><h3 class="mb-0">Performance ad campaign</h3><p class="mb-0" style="margin-top:8px">Multi-channel paid growth.</p></div></div>
+        <div class="pf-card reveal" data-category="branding"><div class="pf-card__img"><span class="cat">Branding</span><div class="mock" style="background:linear-gradient(135deg,#efe7ff,#ffe9df)"><div class="mk-brandboard"><div class="mk-brandboard__logo"><i style="background:linear-gradient(135deg,var(--violet),var(--indigo))"></i>Nova</div><div class="mk-brandboard__sw"><i style="background:var(--violet)"></i><i style="background:var(--ink)"></i><i style="background:var(--pink)"></i><i style="background:var(--amber)"></i></div><div class="mk-brandboard__type"><i></i><i></i><i></i></div></div></div></div><div class="pf-card__body"><h3 class="mb-0">E-commerce rebrand</h3><p class="mb-0" style="margin-top:8px">Identity refresh & packaging.</p></div></div>
+        <div class="pf-card reveal" data-category="development"><div class="pf-card__img"><span class="cat">Development</span><div class="mock" style="background:linear-gradient(135deg,#e9e6df,#d7d3ca)"><div class="mk-window"><div class="mk-window__bar"><i></i><i></i><i></i></div><div class="mk-window__body"><div class="mk-hero-block" style="background:linear-gradient(135deg,var(--indigo),var(--teal))"></div><div class="mk-row"><i></i><i class="sm"></i></div><div class="mk-cards"><i></i><i></i><i></i></div></div></div></div></div><div class="pf-card__body"><h3 class="mb-0">Business website</h3><p class="mb-0" style="margin-top:8px">Custom multi-page marketing site.</p></div></div>
+        <div class="pf-card reveal" data-category="marketing"><div class="pf-card__img"><span class="cat">Marketing</span><div class="mock" style="background:linear-gradient(135deg,#1f2430,#3a3050)"><div class="mk-dash"><div class="mk-dash__kpis"><i></i><i></i><i></i></div><div class="mk-bars"><i style="height:50%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:90%"></i><i style="height:66%"></i></div></div></div></div><div class="pf-card__body"><h3 class="mb-0">Launch funnel</h3><p class="mb-0" style="margin-top:8px">Landing pages & lead generation.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section section--tight"><div class="container"><div class="cta-band reveal"><h2>Want your project on this page next?</h2><p>Tell us what you're building and we'll show you how we'd approach it.</p><div style="margin-top:28px"><a class="btn btn--primary" data-nav="contact">Start a project</a></div></div></div></div>
+</section>
+
+<!-- ================= BLOG ================= -->
+<section class="page" id="page-blog">
+  <div class="page-hero"><div class="mesh"></div>
+    <div class="container">
+      <div class="breadcrumb"><a data-nav="home">Home</a> / Blog</div>
+      <div class="eyebrow reveal">Insights</div>
+      <h1 class="reveal" style="max-width:900px">Notes from the crew.</h1>
+      <p class="lede reveal">Practical thinking on branding, marketing and building products that convert.</p>
+    </div>
+  </div>
+  <div class="section section--tight">
+    <div class="container">
+      <div class="note-banner reveal">◆ <span>Placeholder posts — replace with real articles. Card layout, imagery and grid are ready to connect to a CMS.</span></div>
+      <div class="grid grid--3 stagger">
+        <article class="post-card card reveal" style="padding:22px"><div class="post-card__img"><div class="photo" data-label="Branding"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" onerror="this.style.display='none'"></div></div><div class="post-card__meta"><span>Branding</span><span>•</span><span>5 min read</span></div><h3 class="mb-0">What actually makes a brand memorable</h3><p class="mb-0" style="margin-top:10px">The difference between a logo and a brand people trust at first glance.</p></article>
+        <article class="post-card card reveal" style="padding:22px"><div class="post-card__img"><div class="mock" style="background:linear-gradient(135deg,var(--teal),var(--indigo))"><div class="mk-poster" style="width:80%;height:78%;background:linear-gradient(135deg,#0f766e,#0b3b57)"><b>ROAS↑</b><small>Aligned incentives</small></div></div></div><div class="post-card__meta"><span>Marketing</span><span>•</span><span>6 min read</span></div><h3 class="mb-0">Why we never take commission on ad spend</h3><p class="mb-0" style="margin-top:10px">How aligned incentives change the results you get from paid ads.</p></article>
+        <article class="post-card card reveal" style="padding:22px"><div class="post-card__img"><div class="mock" style="background:linear-gradient(135deg,#e9e6df,#d7d3ca)"><div class="mk-window" style="width:88%;height:80%"><div class="mk-window__bar"><i></i><i></i><i></i></div><div class="mk-window__body"><div class="mk-hero-block" style="height:50%;background:linear-gradient(135deg,var(--accent),var(--amber))"></div><div class="mk-row"><i></i><i class="sm"></i></div></div></div></div></div><div class="post-card__meta"><span>Development</span><span>•</span><span>4 min read</span></div><h3 class="mb-0">Shipping in bi-weekly sprints</h3><p class="mb-0" style="margin-top:10px">Why steady, visible progress beats big-bang launches.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="page-contact">
+  <div class="page-hero"><div class="mesh"></div>
+    <div class="container">
+      <div class="breadcrumb"><a data-nav="home">Home</a> / Contact</div>
+      <div class="eyebrow reveal">Get in touch</div>
+      <h1 class="reveal" style="max-width:900px">Have a conversation. Say hello to the crew.</h1>
+      <p class="lede reveal">Have a question, want to know more, or ready to start? Drop us a line and we'll get back fast.</p>
+    </div>
+  </div>
+
+  <div class="section section--tight">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal reveal--left">
+          <form id="contact-form">
+            <div class="form-grid"><div class="form-field"><label>Name</label><input type="text" placeholder="Your name" required></div><div class="form-field"><label>Email</label><input type="email" placeholder="you@company.com" required></div></div>
+            <div class="form-field"><label>What do you need?</label><select><option>Branding</option><option>Performance marketing</option><option>Development</option><option>All three</option></select></div>
+            <div class="form-field"><label>Message</label><textarea placeholder="Tell us a bit about your project..." required></textarea></div>
+            <button type="submit" class="btn btn--primary btn--block">Send message</button>
+            <p style="font-size:13px;margin-top:14px;margin-bottom:0">Demo form — connect to your email or CRM on launch.</p>
+          </form>
+        </div>
+        <div class="reveal reveal--right">
+          <ul class="contact-info">
+            <li><div class="ci-ic">💬</div><div><strong>WhatsApp</strong><span>+1 (406) 225-1262</span></div></li>
+            <li><div class="ci-ic">✉️</div><div><strong>Email</strong><span>hello@oasiskrew.com</span></div></li>
+            <li><div class="ci-ic">🌍</div><div><strong>Working</strong><span>Remote-first · 50+ countries served</span></div></li>
+            <li style="border-bottom:none"><div class="ci-ic">⚡</div><div><strong>Response time</strong><span>Usually within a few hours</span></div></li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="https://wa.me/14062251262" target="_blank" rel="noopener" style="margin-top:24px">Chat on WhatsApp</a>
+          <p style="font-size:13px;margin-top:14px">Note: verify all contact details are current before launch (flagged in the audit).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand"><div class="brand" style="color:#fff;margin-bottom:18px" data-nav="home"><span class="brand__mark">O</span>Oasis Krew</div><p>Branding, performance marketing, and full-stack development — one crew, one strategy. Be the brand people trust, instantly.</p></div>
+      <div><h4>Company</h4><ul><li><a data-nav="about">About</a></li><li><a data-nav="services">Services</a></li><li><a data-nav="portfolio">Portfolio</a></li><li><a data-nav="blog">Blog</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a data-nav="services">Branding</a></li><li><a data-nav="services">Marketing</a></li><li><a data-nav="services">Development</a></li><li><a data-nav="home">Pricing</a></li></ul></div>
+      <div><h4>Get started</h4><ul><li><a data-nav="contact">Contact</a></li><li><a data-nav="contact">Book a call</a></li><li><a href="https://wa.me/14062251262" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+    </div>
+    <div class="footer__bottom"><div>© 2026 Oasis Krew. All rights reserved.</div><div class="footer__social"><a title="Instagram">◎</a><a title="LinkedIn">in</a><a title="X">✕</a></div></div>
+  </div>
+</footer>
+
+<button class="to-top" aria-label="Back to top">↑</button>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var preloader=document.querySelector(".preloader");
+  window.addEventListener("load",function(){setTimeout(function(){preloader&&preloader.classList.add("is-hidden");},250);});
+  setTimeout(function(){preloader&&preloader.classList.add("is-hidden");},1800);
+
+  var nav=document.querySelector(".nav"),progress=document.querySelector(".scroll-progress"),toTop=document.querySelector(".to-top");
+  function onScroll(){var y=window.scrollY||window.pageYOffset;if(nav)nav.classList.toggle("is-scrolled",y>40);if(toTop)toTop.classList.toggle("is-visible",y>600);if(progress){var h=document.documentElement,s=h.scrollHeight-h.clientHeight;progress.style.width=(s>0?(y/s)*100:0)+"%";}}
+  document.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  if(toTop)toTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+
+  var toggle=document.querySelector(".nav__toggle"),links=document.querySelector(".nav__links");
+  if(toggle&&links){toggle.addEventListener("click",function(){toggle.classList.toggle("is-open");links.classList.toggle("is-open");nav.classList.toggle("is-menu-open");document.body.style.overflow=links.classList.contains("is-open")?"hidden":"";});}
+  function closeMenu(){if(toggle){toggle.classList.remove("is-open");links.classList.remove("is-open");nav.classList.remove("is-menu-open");document.body.style.overflow="";}}
+
+  var io=null;
+  function observeReveals(scope){var els=(scope||document).querySelectorAll(".reveal:not(.is-visible)");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("is-visible");});return;}if(!io){io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("is-visible");io.unobserve(en.target);}});},{threshold:0.12,rootMargin:"0px 0px -50px 0px"});}els.forEach(function(el,i){el.style.setProperty("--i",i%8);io.observe(el);});}
+
+  function animateCounter(el){var target=parseFloat(el.getAttribute("data-count")),suffix=el.getAttribute("data-suffix")||"",dec=el.getAttribute("data-decimals")?parseInt(el.getAttribute("data-decimals"),10):0,start=performance.now(),dur=1400;function tick(now){var p=Math.min(1,(now-start)/dur),e=1-Math.pow(1-p,3);el.textContent=(target*e).toFixed(dec)+suffix;if(p<1)requestAnimationFrame(tick);else el.textContent=target.toFixed(dec)+suffix;}requestAnimationFrame(tick);}
+  function observeCounters(scope){var cs=(scope||document).querySelectorAll("[data-count]");if(!("IntersectionObserver" in window)){cs.forEach(animateCounter);return;}var cio=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){animateCounter(en.target);cio.unobserve(en.target);}});},{threshold:0.4});cs.forEach(function(el){cio.observe(el);});}
+
+  var pages=document.querySelectorAll(".page"),navAnchors=document.querySelectorAll(".nav__links a");
+  function showPage(name,skipHash){var target=document.getElementById("page-"+name);if(!target){name="home";target=document.getElementById("page-home");}pages.forEach(function(p){p.classList.remove("is-active");});target.classList.add("is-active");navAnchors.forEach(function(a){a.classList.toggle("is-active",a.getAttribute("data-nav")===name);});window.scrollTo({top:0,behavior:"auto"});closeMenu();observeReveals(target);observeCounters(target);if(!skipHash){history.replaceState(null,"","#"+name);}onScroll();}
+  document.querySelectorAll("[data-nav]").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault();showPage(el.getAttribute("data-nav"));});});
+
+  document.querySelectorAll(".faq-item__q").forEach(function(btn){btn.addEventListener("click",function(){var item=btn.closest(".faq-item"),ans=item.querySelector(".faq-item__a"),open=item.classList.contains("is-open");item.parentElement.querySelectorAll(".faq-item.is-open").forEach(function(oi){oi.classList.remove("is-open");oi.querySelector(".faq-item__a").style.maxHeight=null;});if(!open){item.classList.add("is-open");ans.style.maxHeight=ans.scrollHeight+"px";}});});
+
+  var tabBtns=document.querySelectorAll(".pricing-tabs button");
+  tabBtns.forEach(function(btn){btn.addEventListener("click",function(){tabBtns.forEach(function(b){b.classList.remove("is-active");});document.querySelectorAll(".pricing-panel").forEach(function(p){p.classList.remove("is-active");});btn.classList.add("is-active");var t=document.getElementById(btn.dataset.target);if(t){t.classList.add("is-active");observeReveals(t);}});});
+
+  var fBtns=document.querySelectorAll(".filter-row button");
+  fBtns.forEach(function(btn){btn.addEventListener("click",function(){fBtns.forEach(function(b){b.classList.remove("is-active");});btn.classList.add("is-active");var f=btn.dataset.filter;document.querySelectorAll("[data-category]").forEach(function(c){c.style.display=(f==="all"||c.dataset.category===f)?"":"none";});});});
+
+  var form=document.querySelector("#contact-form");
+  if(form){form.addEventListener("submit",function(e){e.preventDefault();var b=form.querySelector("button[type=submit]"),o=b.textContent;b.textContent="Message sent ✓";b.disabled=true;form.reset();setTimeout(function(){b.textContent=o;b.disabled=false;},3000);});}
+
+  var initial=(location.hash||"#home").replace("#","");
+  showPage(initial,true);
+});
+</script>
+</body>
+</html>
